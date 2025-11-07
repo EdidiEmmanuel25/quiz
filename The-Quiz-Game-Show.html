@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz Game</title>
+  <link rel="stylesheet" href="quiz.css">
+</head>
+<body>
+  <div class="quiz-container">
+    <header>
+      <h1>THE GAME SHOW</h1>
+      <div class="meta">
+        <div class="pill" id="qCounter">Q 1/100</div>
+        <div class="pill" id="scorePill">Score: 0</div>
+        <div class="timer-wrap">
+          <div class="timer-bar"><div class="timer-fill" id="timerFill"></div></div>
+          <div style="text-align:right; font-size: .85rem; color:#475569; margin-top:4px" id="timeLeft">30s</div>
+        </div>
+      </div>
+    </header>
+
+    <div id="quiz">
+      <div class="question" id="question"></div>
+      <div class="options" id="options"></div>
+      <div class="progress" id="progress"></div>
+      <h1 id="submitResult" ></h1>
+      <div class="footer-controls">
+        <button id="skipBtn" class="secondary" title="Skip to next question">Skip ⏭️</button>
+        <button id="restartBtn" class="secondary" title="Restart the quiz">Restart 🔄</button>
+        <button id="submit" class="secondary" title="Submit the question">Submit</button>
+      </div>
+    </div>
+
+    <div id="summary" class="hidden">
+      <div class="result" id="finalText"></div>
+      <div class="name-save">
+        <input id="playerName" placeholder="Your name (optional)" />
+        <button id="saveScoreBtn">Save to Leaderboard</button>
+      </div>
+      <div class="leaderboard">
+        <h2>🏆 Leaderboard (Top 5)</h2>
+        <table>
+          <thead><tr><th>#</th><th>Name</th><th>Score</th><th>Date</th></tr></thead>
+          <tbody id="leaderRows"></tbody>
+        </table>
+        <div class="footer-controls">
+          <button id="playAgainBtn">Play Again ▶️</button>
+          <button id="clearBoardBtn" class="secondary">Clear Leaderboard</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="quiz.js"></script>
+</body>
+</html>

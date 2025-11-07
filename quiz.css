@@ -1,0 +1,241 @@
+:root {
+    --primary: #66a6ff;
+    --primary-2: #89f7fe;
+    --success: #28a745;
+    --danger: #dc3545;
+    --warning: #ffb020;
+    --bg: linear-gradient(135deg, var(--primary-2), var(--primary));
+}
+* {
+     box-sizing: border-box; 
+}
+body{
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    background:#001e4d;
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+.quiz-container{
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+    width: 100%;
+    max-width: 760px;
+    padding: 24px;
+}
+header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+h1{ 
+    margin: 0; 
+    font-size: 1.4rem;
+    color: #001e4d;
+}
+.meta{
+     display: flex; 
+     gap: 12px; 
+     align-items: center; 
+}
+.pill{
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    font-size: 0.9rem;
+    color: #001e4d;
+    min-width: 70px;
+    text-align: center;
+}
+.timer-wrap{ 
+    width: 160px;
+}
+.timer-bar{
+    position: relative;
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+}
+.timer-fill{
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 100%;
+    background: linear-gradient(90deg, #22c55e, #f59e0b, #ef4444);
+    transform-origin: left;
+    transition: width 0.2s linear;
+}
+
+.question{ 
+    font-size: 18px;
+    color: #001e4d;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+.options{ 
+    display: grid; 
+    grid-template-columns: 1fr; 
+    gap: 10px; 
+}
+.options button{
+    padding: 12px 14px;
+    border: none;
+    border-radius: 10px;
+    background: #001e4d;
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.05s ease, filter 0.2s ease, background 0.3s;
+}
+.options button:hover{ 
+    filter: brightness(1.05); 
+}
+.options button:active{
+     transform: translateY(1px); 
+}
+.options button.correct{ 
+    background: var(--success) !important; 
+}
+.options button.wrong{ 
+    background: var(--danger) !important; 
+}
+.options button:disabled{ 
+    opacity: 0.9; 
+    cursor: default; 
+}
+
+.progress{ 
+    margin-top: 10px; 
+    color: #334155; 
+}
+
+.footer-controls{ 
+    display: flex; 
+    gap: 10px; 
+    margin-top: 14px; 
+}
+.footer-controls button {
+    padding: 10px 12px; 
+    border: none; border-radius: 10px; 
+    cursor: pointer;
+    background: #001e4d;
+     color: #fff; 
+     font-weight: 600;
+}
+.footer-controls button.secondary{ 
+    background: #001e4d; 
+}
+
+.result{ 
+    font-size: 1.1rem; margin-top: 18px; font-weight: 600; 
+}
+
+.leaderboard{ 
+    margin-top: 18px; 
+}
+.leaderboard h2{ 
+    font-size: 1.1rem; 
+    margin: 12px 0; 
+}
+table{ 
+    width: 100%; 
+    border-collapse: collapse; 
+}
+th,td{ 
+    padding: 8px 10px; 
+    border-bottom: 1px solid #e2e8f0; 
+    text-align: left; 
+}
+th{ 
+    background: #f8fafc; 
+}
+
+.name-save{ 
+    display: flex; 
+    gap: 10px; 
+    margin-top: 12px; 
+}
+.name-save input{ 
+    flex: 1; 
+    padding: 10px; 
+    border: 1px solid #cbd5e1; 
+    outline: none;
+    border-radius: 10px; 
+}
+.name-save button{ 
+    padding: 10px 12px; 
+    border: none; 
+    border-radius: 10px; 
+    background: #16a34a; 
+    color: #fff; 
+    font-weight: 600; 
+}
+
+@media (min-width: 640px) {
+    .options { grid-template-columns: 1fr 1fr; }
+}
+
+@media screen and (max-width: 440px) {
+    .timer-wrap{ 
+    width: 50px;
+    }
+    header h1{
+        font-size: 20px;
+        width: 100%;
+    }
+    header{
+        display: flex;
+        flex-direction: column;
+    }
+    .meta{
+        margin: 1rem 0;
+    }
+
+    .name-save{ 
+    gap: 4px; 
+}
+.name-save input{ 
+    width: 200px;
+}
+.name-save button{ 
+    padding: 5px 6px; 
+}
+
+
+
+}
+
+@media screen and (max-width: 370px) {
+    th,td{ 
+    padding: 4px 6px; 
+    border-bottom: 1px solid #e2e8f0; 
+    text-align: left; 
+}
+}
+
+@media screen and (max-width: 330px) {
+    th,td{ 
+    padding: 2px 3px; 
+    border-bottom: 1px solid #e2e8f0; 
+    text-align: left; 
+}
+
+    .name-save{ 
+    gap: 0; 
+}
+
+.name-save input{ 
+    width: 150px;
+}
+.name-save button{ 
+    padding: 2px 3px; 
+}
+
+}
